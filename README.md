@@ -11,7 +11,7 @@ This repository demonstrates a **Docs-as-Code** approach to threat modeling for 
 
 ---
 
-## Threat Matrix & Compliance
+## Threat Matrix & Compliance Framework
 
 For the complete STRIDE threat analysis mapped against **OWASP ASVS**, **NIST SP 800-53/161**, **ISO/IEC 27001**, and **IEC 62443**, view the full document:
 [`docs/security/stride-matrix.md`](./docs/security/stride-matrix.md)
