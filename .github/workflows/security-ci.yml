@@ -8,7 +8,7 @@ on:
 
 jobs:
   sca-dependency-scan:
-    name: SCA Vulnerability Scan (Trivy)
+    name: SCA Vulnerability Scan & SBOM Generation
     runs-on: ubuntu-latest
     permissions:
       security-events: write
@@ -30,3 +30,24 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: 'trivy-results.sarif'
+
+      - name: Generate CycloneDX SBOM
+        uses: CycloneDX/gh-python-generate-sbom@v2
+        with:
+          output: sbom.cyclonedx.json
+
+      - name: Scan SBOM with Trivy (Applying VEX Filter)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'sbom'
+          scan-ref: 'sbom.cyclonedx.json'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          vex: 'docs/security/cgos-vex.openvex.json'
+
+      - name: Upload SBOM Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: software-bill-of-materials
+          path: sbom.cyclonedx.json
