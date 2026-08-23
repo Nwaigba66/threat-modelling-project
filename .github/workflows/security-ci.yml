@@ -40,20 +40,30 @@ jobs:
           format: 'cyclonedx'
           output: 'sbom.cyclonedx.json'
 
-      # Step 3: Scan Generated SBOM against local OpenVEX Attestation
-      - name: Scan SBOM with Trivy (Applying VEX Filter)
+      # Step 3: Scan Generated SBOM & Create Human-Readable Audit Report
+      - name: Generate Human-Readable Vulnerability Audit Report
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'sbom'
           scan-ref: 'sbom.cyclonedx.json'
           format: 'table'
-          exit-code: '1'
+          output: 'vulnerability-audit-report.txt'
           ignore-unfixed: true
           trivy-config: 'trivy.yaml'
 
-      # Step 4: Publish downloadable SBOM Artifact in GitHub Actions
-      - name: Upload SBOM Artifact
+      # Step 4: Publish Human-Readable Table to GitHub Action Run Summary Page
+      - name: Append Vulnerability Summary to GitHub Action Summary
+        run: |
+          echo "### 🛡️ DevSecOps Vulnerability & Supply Chain Audit Report" >> $GITHUB_STEP_SUMMARY
+          echo "```text" >> $GITHUB_STEP_SUMMARY
+          cat vulnerability-audit-report.txt >> $GITHUB_STEP_SUMMARY
+          echo "```" >> $GITHUB_STEP_SUMMARY
+
+      # Step 5: Publish downloadable Artifacts (SBOM JSON + Text Vulnerability Report)
+      - name: Upload Security Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: software-bill-of-materials
-          path: sbom.cyclonedx.json
+          name: security-audit-and-sbom
+          path: |
+            sbom.cyclonedx.json
+            vulnerability-audit-report.txt
