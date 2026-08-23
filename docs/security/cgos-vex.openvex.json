@@ -1,0 +1,23 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/Nwaigba66/threat-modelling-project/docs/security/cgos-vex.openvex.json",
+  "author": "Nwaigba66 DevSecOps Team",
+  "role": "Product Security Engineer",
+  "timestamp": "2026-01-01T00:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2023-XXXXX"
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/congatec-cgos-driver"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The driver access is restricted via hardware VT-d IOMMU and strict Linux file permissions enforced in src/cgos_access_check.sh."
+    }
+  ]
+}
